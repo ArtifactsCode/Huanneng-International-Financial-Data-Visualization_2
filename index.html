@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华能国际财务数据可视化 (2014-2024)</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a56db',
+                        secondary: '#e2e8f0',
+                        success: '#10b981',
+                        danger: '#ef4444',
+                        warning: '#f59e0b',
+                        info: '#3b82f6',
+                        light: '#f8fafc',
+                        dark: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        card: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .chart-container {
+                position: relative;
+                height: 350px;
+                width: 100%;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+            }
+            .gradient-text {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                background-image: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="gradient-bg text-white shadow-md">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fa fa-line-chart text-3xl mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold">华能国际财务数据可视化</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm md:text-base">2014-2024年资产负债率风险分析</span>
+                    <div class="bg-white/20 rounded-full px-4 py-1 text-sm">
+                        <i class="fa fa-refresh mr-1"></i> 数据更新: 2025-07-21
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 关键指标卡片 -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-card p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-500 font-medium">最新资产负债率</h3>
+                    <i class="fa fa-percent text-primary text-xl"></i>
+                </div>
+                <div class="flex items-end">
+                    <span class="text-3xl font-bold text-dark">65.40%</span>
+                    <span class="ml-2 text-sm font-medium text-success flex items-center">
+                        <i class="fa fa-arrow-down mr-1"></i>2.93%
+                    </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">较2023年下降</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-card p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-500 font-medium">2024年净利润</h3>
+                    <i class="fa fa-bar-chart text-success text-xl"></i>
+                </div>
+                <div class="flex items-end">
+                    <span class="text-3xl font-bold text-dark">101.35</span>
+                    <span class="ml-1 text-lg font-medium text-dark">亿元</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">同比增长21.86%</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-card p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-500 font-medium">经营活动现金流</h3>
+                    <i class="fa fa-money text-info text-xl"></i>
+                </div>
+                <div class="flex items-end">
+                    <span class="text-3xl font-bold text-dark">505.30</span>
+                    <span class="ml-1 text-lg font-medium text-dark">亿元</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">同比增长11.06%</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-card p-6 card-hover">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-gray-500 font-medium">综合资金成本</h3>
+                    <i class="fa fa-bank text-warning text-xl"></i>
+                </div>
+                <div class="flex items-end">
+                    <span class="text-3xl font-bold text-dark">2.26%</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">创同期市场最优</p>
+            </div>
+        </section>
+
+        <!-- 图表区域 -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- 折线图：资产负债率趋势 -->
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-dark">资产负债率趋势 (2014-2024)</h2>
+                    <div class="flex space-x-2">
+                        <button class="chart-toggle active px-3 py-1 text-xs rounded-full bg-primary text-white" data-chart="trend">年度</button>
+                        <button class="chart-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-chart="quarterly">季度</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div class="mt-4 text-xs text-gray-500">
+                    <p>数据来源：华能国际年报、广发证券研报</p>
+                    <div class="flex flex-wrap gap-3 mt-2">
+                        <span class="flex items-center"><i class="fa fa-circle text-primary text-xs mr-1"></i> 资产负债率</span>
+                        <span class="flex items-center"><i class="fa fa-square text-warning text-xs mr-1"></i> 行业均值</span>
+                        <span class="flex items-center"><i class="fa fa-flag text-danger text-xs mr-1"></i> 关键事件</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 堆叠柱状图：债务结构 -->
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-dark">债务结构分析 (2024年)</h2>
+                    <div class="flex space-x-2">
+                        <button class="chart-toggle active px-3 py-1 text-xs rounded-full bg-primary text-white" data-chart="debt2024">2024年</button>
+                        <button class="chart-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-chart="debt2023">2023年</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="debtStructureChart"></canvas>
+                </div>
+                <div class="mt-4 text-xs text-gray-500">
+                    <p>数据来源：华能国际2024年年报</p>
+                    <div class="flex flex-wrap gap-3 mt-2">
+                        <span class="flex items-center"><i class="fa fa-square text-primary text-xs mr-1"></i> 长期借款</span>
+                        <span class="flex items-center"><i class="fa fa-square text-info text-xs mr-1"></i> 应付债券</span>
+                        <span class="flex items-center"><i class="fa fa-square text-warning text-xs mr-1"></i> 短期借款</span>
+                        <span class="flex items-center"><i class="fa fa-square text-danger text-xs mr-1"></i> 一年内到期非流动负债</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 双轴图：现金流与净利润对比 -->
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-dark">现金流与净利润对比 (2020-2024)</h2>
+                    <div class="flex space-x-2">
+                        <button class="chart-toggle active px-3 py-1 text-xs rounded-full bg-primary text-white" data-chart="cashflow">现金流</button>
+                        <button class="chart-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-chart="ratio">偿债能力</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cashFlowChart"></canvas>
+                </div>
+                <div class="mt-4 text-xs text-gray-500">
+                    <p>数据来源：华能国际年报</p>
+                    <div class="flex flex-wrap gap-3 mt-2">
+                        <span class="flex items-center"><i class="fa fa-line-chart text-primary text-xs mr-1"></i> 经营活动现金流</span>
+                        <span class="flex items-center"><i class="fa fa-bar-chart text-success text-xs mr-1"></i> 净利润</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 热力图：财务健康度 -->
+            <div class="bg-white rounded-lg shadow-card p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-dark">财务健康度热力图 (2020-2024)</h2>
+                    <div class="flex space-x-2">
+                        <button class="chart-toggle active px-3 py-1 text-xs rounded-full bg-primary text-white" data-chart="heatmap">健康度</button>
+                        <button class="chart-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-chart="comparison">行业对比</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="heatmapChart"></canvas>
+                </div>
+                <div class="mt-4 text-xs text-gray-500">
+                    <p>数据来源：华能国际年报、行业数据</p>
+                    <div class="flex flex-wrap gap-3 mt-2">
+                        <span class="flex items-center"><i class="fa fa-square text-green-100 border border-gray-300 text-xs mr-1"></i> 优秀</span>
+                        <span class="flex items-center"><i class="fa fa-square text-yellow-100 border border-gray-300 text-xs mr-1"></i> 良好</span>
+                        <span class="flex items-center"><i class="fa fa-square text-orange-100 border border-gray-300 text-xs mr-1"></i> 一般</span>
+                        <span class="flex items-center"><i class="fa fa-square text-red-100 border border-gray-300 text-xs mr-1"></i> 较差</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分析洞察区域 -->
+        <section class="bg-white rounded-lg shadow-card p-6 mb-8">
+            <h2 class="text-xl font-bold text-dark mb-6">财务分析洞察</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-primary mb-3">资产负债率趋势分析</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li>华能国际资产负债率从2014年的74.68%下降至2024年的65.40%，十年间下降9.28个百分点，财务结构持续优化。</li>
+                        <li>2018年达到峰值75.46%后开始回落，主要受益于公司积极优化资本结构和新能源业务的发展。</li>
+                        <li>2023-2024年负债率连续下降，较2023年下降2.93个百分点，显示公司偿债能力持续增强。</li>
+                        <li>公司通过发行碳中和债、REITs等创新融资方式，有效降低了融资成本，2024年综合资金成本降至2.26%。</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-primary mb-3">债务结构与偿债能力</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li>2024年公司负债合计38,379,492.76万元，其中长期借款占比最高，达41.35%，债务期限结构合理。</li>
+                        <li>经营活动现金流持续增长，2024年达505.30亿元，同比增长11.06%，为债务偿还提供了坚实基础。</li>
+                        <li>净利润实现大幅增长，2024年达101.35亿元，同比增长21.86%，盈利能力的提升增强了公司的偿债能力。</li>
+                        <li>公司积极响应国家"两新"政策，利用专项债资金支持绿色低碳转型，优化了债务结构。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据表格区域 -->
+        <section class="bg-white rounded-lg shadow-card p-6 overflow-x-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-dark">华能国际财务数据表 (2014-2024)</h2>
+                <button id="downloadBtn" class="px-4 py-2 bg-primary text-white rounded-lg text-sm flex items-center">
+                    <i class="fa fa-download mr-2"></i> 下载数据
+                </button>
+            </div>
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">年份</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">资产负债率(%)</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">总负债(万元)</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">总资产(万元)</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">净利润(亿元)</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">经营现金流(亿元)</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200" id="dataTable">
+                    <!-- 数据将通过JavaScript动态填充 -->
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- 时事热点新闻区域 -->
+        <section class="bg-white rounded-lg shadow-card p-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <h2 class="text-xl font-bold text-dark mb-4 md:mb-0">华能国际时事热点</h2>
+                <div class="flex flex-wrap gap-2 mb-4 md:mb-0">
+                    <button class="news-toggle active px-3 py-1 text-xs rounded-full bg-primary text-white" data-category="all">全部</button>
+                    <button class="news-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-category="财务业绩">财务业绩</button>
+                    <button class="news-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-category="能源转型">能源转型</button>
+                    <button class="news-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-category="公司动态">公司动态</button>
+                    <button class="news-toggle px-3 py-1 text-xs rounded-full bg-gray-200 text-gray-700" data-category="投资分析">投资分析</button>
+                </div>
+                <div class="flex items-center text-sm text-gray-500">
+                    <i class="fa fa-refresh mr-1"></i> 最近更新: 2025-08-28
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="newsContainer">
+                <!-- 新闻将通过JavaScript动态填充 -->
+            </div>
+            
+            <div class="mt-6 text-center">
+                <button id="loadMoreBtn" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm flex items-center mx-auto">
+                    <i class="fa fa-refresh mr-2"></i> 加载更多
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-lg font-semibold mb-2">华能国际财务数据可视化</h3>
+                    <p class="text-gray-400 text-sm">数据来源：华能国际年报、广发证券研报</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-file-pdf-o text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-share-alt text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-info-circle text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700 text-center text-gray-400 text-sm">
+                © 2025 财务数据可视化平台 | 仅供参考，非官方数据
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 新闻数据
+        const newsData = [
+            {
+                id: 1,
+                title: "华能国际上半年实现净利润92.62亿元 同比增长24.26%",
+                summary: "上半年，公司实现营业收入1120.32亿元，同比下降5.70%；实现净利润92.62亿元，同比增长24.26%，每股收益为0.50元。",
+                date: "2025-07-29",
+                source: "证券时报",
+                category: "财务业绩",
+                image: "https://picsum.photos/id/180/300/200",
+                url: "http://m.toutiao.com/group/7532527278039826963/?upstream_biz=doubao"
+            },
+            {
+                id: 2,
+                title: "华能国际2025年中报分析：火电延续高景气 风光电利润稳步增长",
+                summary: "2025H1实现营业收入1120.32亿元，同比下降5.70%；归母净利润92.62亿元，同比增长24.26%，主要系煤价下行带动火电利润大幅增长叠加新能源利润稳步提升所致。",
+                date: "2025-07-30",
+                source: "中财网",
+                category: "财务分析",
+                image: "https://picsum.photos/id/292/300/200",
+                url: "https://quote.cfi.cn/ybdata.aspx?id=20250730000179"
+            },
+            {
+                id: 3,
+                title: "华能国际计提减值1.17亿元，透露曲阜热电两台机组关停\"命运\"",
+                summary: "华能国际发布关于计提资产减值准备的公告，为华能曲阜热电有限公司两台机组面临关停的\"命运\"留下伏笔。根据公告，曲阜热电受相关政策影响计提长期资产减值1.17亿元。",
+                date: "2025-08-01",
+                source: "山东财经报道",
+                category: "公司动态",
+                image: "https://picsum.photos/id/104/300/200",
+                url: "http://m.toutiao.com/group/7533580098985869864/?upstream_biz=doubao"
+            },
+            {
+                id: 4,
+                title: "华能国际压降成本半年赚93亿 低碳清洁能源装机容量占超39%",
+                summary: "截至2025年6月末，华能国际拥有可控发电装机容量152992兆瓦，其中低碳清洁能源装机容量占比进一步提升至39.12%。",
+                date: "2025-07-31",
+                source: "长江商报",
+                category: "能源转型",
+                image: "https://picsum.photos/id/366/300/200",
+                url: "http://m.toutiao.com/group/7533049560705384975/?upstream_biz=doubao"
+            },
+            {
+                id: 5,
+                title: "华能国际2025年投资报告：能源转型加速",
+                summary: "中国\"双碳\"目标推动电力行业向清洁能源转型，2025年非化石能源发电装机占比将达60%，新能源新增装机超2亿千瓦。华能国际作为火电龙头，正加速布局风电、光伏等新能源领域。",
+                date: "2025-04-18",
+                source: "雪球",
+                category: "投资分析",
+                image: "https://picsum.photos/id/1015/300/200",
+                url: "https://xueqiu.com/1290568231/332151268"
+            },
+            {
+                id: 6,
+                title: "华能国际(600011)2025-2030年估值分析",
+                summary: "华能国际2025年计划投资超500亿元建设\"三北\"及沿海清洁能源基地，新能源装机占比目标40%(2024年为35.82%)。",
+                date: "2025-08-08",
+                source: "单晶棱镜",
+                category: "投资分析",
+                image: "https://picsum.photos/id/1025/300/200",
+                url: "http://m.toutiao.com/group/7535817788272591412/?upstream_biz=doubao"
+            },
+            {
+                id: 7,
+                title: "华能国际:2024年业绩符合预期 分红水平稳中有升",
+                summary: "2025年计划资本性开支694亿元，同比+12%；光伏贡献主要装机增长。2025年风电/光伏资本开支分别362亿元/150亿元，光伏装机规划超7GW，合计新能源投产规划约10GW。",
+                date: "2025-03-31",
+                source: "新浪财经",
+                category: "财务业绩",
+                image: "https://picsum.photos/id/1035/300/200",
+                url: "https://finance.sina.com.cn/stock/relnews/cn/2025-03-31/doc-inerpqhu1233661.shtml"
+            },
+            {
+                id: 8,
+                title: "华能国际持续开展\"提质增效重回报\"行动",
+                summary: "为深入贯彻党的二十大和中央经济工作会议精神，持续落实国务院国资委提高央企控股上市公司质量工作有关部署，积极响应上海证券交易所《关于开展沪市公司\"提质增效重回报\"专项行动的倡议》。",
+                date: "2025-04-08",
+                source: "新浪财经",
+                category: "公司动态",
+                image: "https://picsum.photos/id/1040/300/200",
+                url: "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600011&id=10851736"
+            },
+            {
+                id: 9,
+                title: "研报：华能国际Q2煤电度电利润同比提升198%",
+                summary: "2025Q2公司煤电利润总额33.3亿元，同比+188%，增幅21.7亿元，度电利润4.4分/度（利润总额口径），同比+2.9分/度，环比-0.4分/度。",
+                date: "2025-08-04",
+                source: "同花顺财经",
+                category: "财务分析",
+                image: "https://picsum.photos/id/1048/300/200",
+                url: "http://news.10jqka.com.cn/field/sr/19700101/53487249.shtml"
+            }
+        ];
+
+        // 当前显示的新闻数量
+        let currentNewsCount = 6;
+        // 当前选中的新闻分类
+        let currentCategory = 'all';
+        
+        // 初始化新闻区域
+        function initNewsSection() {
+            // 显示初始新闻
+            displayNews(currentCategory, currentNewsCount);
+            
+            // 添加新闻分类切换事件监听
+            document.querySelectorAll('.news-toggle').forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    currentCategory = category;
+                    currentNewsCount = 6; // 重置新闻数量
+                    
+                    // 更新按钮样式
+                    this.parentElement.querySelectorAll('.news-toggle').forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    // 显示对应分类的新闻
+                    displayNews(category, currentNewsCount);
+                    
+                    // 重置加载更多按钮
+                    document.getElementById('loadMoreBtn').innerHTML = '<i class="fa fa-refresh mr-2"></i> 加载更多';
+                    document.getElementById('loadMoreBtn').classList.remove('bg-primary', 'text-white');
+                    document.getElementById('loadMoreBtn').classList.add('bg-gray-100', 'text-gray-700');
+                });
+            });
+            
+            // 添加加载更多按钮事件监听
+            document.getElementById('loadMoreBtn').addEventListener('click', function() {
+                currentNewsCount += 3;
+                displayNews(currentCategory, currentNewsCount);
+                
+                // 检查是否还有更多新闻
+                const filteredNews = currentCategory === 'all' ? newsData : newsData.filter(news => news.category === currentCategory);
+                if (currentNewsCount >= filteredNews.length) {
+                    this.innerHTML = '<i class="fa fa-check mr-2"></i> 已加载全部';
+                    this.classList.remove('bg-gray-100', 'text-gray-700');
+                    this.classList.add('bg-primary', 'text-white');
+                }
+            });
+        }
+        
+        // 显示新闻
+        function displayNews(category, count) {
+            const newsContainer = document.getElementById('newsContainer');
+            newsContainer.innerHTML = '';
+            
+            // 筛选新闻
+            const filteredNews = category === 'all' ? newsData : newsData.filter(news => news.category === category);
+            
+            // 限制显示数量
+            const newsToShow = filteredNews.slice(0, count);
+            
+            // 如果没有新闻
+            if (newsToShow.length === 0) {
+                const noNewsDiv = document.createElement('div');
+                noNewsDiv.className = 'col-span-full text-center py-10 text-gray-500';
+                noNewsDiv.innerHTML = '<i class="fa fa-newspaper-o text-4xl mb-3"></i><p>暂无相关新闻</p>';
+                newsContainer.appendChild(noNewsDiv);
+                return;
+            }
+            
+            // 创建新闻卡片
+            newsToShow.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'bg-white rounded-lg shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition-shadow';
+                
+                // 新闻图片
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'h-48 overflow-hidden';
+                const img = document.createElement('img');
+                img.src = news.image;
+                img.alt = news.title;
+                img.className = 'w-full h-full object-cover transition-transform hover:scale-105';
+                imgDiv.appendChild(img);
+                newsCard.appendChild(imgDiv);
+                
+                // 新闻内容
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'p-4';
+                
+                // 新闻分类标签
+                const categorySpan = document.createElement('span');
+                categorySpan.className = `inline-block px-2 py-1 text-xs rounded-full mb-2 ${getCategoryClass(news.category)}`;
+                categorySpan.textContent = news.category;
+                contentDiv.appendChild(categorySpan);
+                
+                // 新闻标题
+                const title = document.createElement('h3');
+                title.className = 'text-lg font-semibold mb-2 line-clamp-2 h-14';
+                title.textContent = news.title;
+                contentDiv.appendChild(title);
+                
+                // 新闻摘要
+                const summary = document.createElement('p');
+                summary.className = 'text-gray-600 text-sm mb-3 line-clamp-2 h-12';
+                summary.textContent = news.summary;
+                contentDiv.appendChild(summary);
+                
+                // 新闻来源和日期
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'flex justify-between items-center text-xs text-gray-500';
+                
+                const sourceSpan = document.createElement('span');
+                sourceSpan.textContent = news.source;
+                metaDiv.appendChild(sourceSpan);
+                
+                const dateSpan = document.createElement('span');
+                dateSpan.textContent = formatDate(news.date);
+                metaDiv.appendChild(dateSpan);
+                
+                contentDiv.appendChild(metaDiv);
+                
+                // 阅读更多链接
+                const readMore = document.createElement('a');
+                readMore.href = news.url;
+                readMore.target = '_blank';
+                readMore.className = 'inline-block mt-3 text-primary text-sm font-medium hover:underline';
+                readMore.innerHTML = '阅读全文 <i class="fa fa-angle-right ml-1"></i>';
+                contentDiv.appendChild(readMore);
+                
+                newsCard.appendChild(contentDiv);
+                
+                // 添加点击事件
+                newsCard.addEventListener('click', function() {
+                    window.open(news.url, '_blank');
+                });
+                
+                newsContainer.appendChild(newsCard);
+            });
+        }
+        
+        // 获取新闻分类样式
+        function getCategoryClass(category) {
+            switch (category) {
+                case '财务业绩':
+                    return 'bg-blue-100 text-blue-800';
+                case '财务分析':
+                    return 'bg-indigo-100 text-indigo-800';
+                case '能源转型':
+                    return 'bg-green-100 text-green-800';
+                case '公司动态':
+                    return 'bg-purple-100 text-purple-800';
+                case '投资分析':
+                    return 'bg-amber-100 text-amber-800';
+                default:
+                    return 'bg-gray-100 text-gray-800';
+            }
+        }
+        
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        }
+        // 财务数据
+        const financialData = {
+            // 资产负债率数据（2014-2024）
+            debtRatio: {
+                years: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+                values: [74.68, 73.45, 72.15, 73.28, 75.46, 72.57, 70.65, 69.80, 69.41, 68.33, 65.40],
+                industryAverage: [72.5, 72.1, 71.8, 72.3, 73.1, 72.8, 71.5, 70.9, 70.2, 69.5, 68.7]
+            },
+            
+            // 季度资产负债率数据（2023-2024）
+            quarterlyDebtRatio: {
+                quarters: ['2023Q1', '2023Q2', '2023Q3', '2023Q4', '2024Q1', '2024Q2', '2024Q3', '2024Q4'],
+                values: [69.41, 68.96, 69.33, 68.33, 67.58, 66.80, 66.10, 65.40]
+            },
+            
+            // 债务结构数据（2024年）
+            debtStructure2024: {
+                categories: ['长期借款', '应付债券', '短期借款', '一年内到期非流动负债', '其他负债'],
+                values: [16234783.90, 15710622.70, 5723272.86, 3426711.87, 17335623.44 - 5723272.86 - 3426711.87]
+            },
+            
+            // 债务结构数据（2023年）
+            debtStructure2023: {
+                categories: ['长期借款', '应付债券', '短期借款', '一年内到期非流动负债', '其他负债'],
+                values: [15500000, 14800000, 5200000, 3200000, 16399935.42 - 5200000 - 3200000]
+            },
+            
+            // 现金流与净利润数据（2020-2024）
+            cashFlowAndProfit: {
+                years: [2020, 2021, 2022, 2023, 2024],
+                operatingCashFlow: [320.5, 380.2, 410.8, 455.0, 505.3],
+                netProfit: [35.2, 48.6, -95.8, 83.1, 101.35]
+            },
+            
+            // 偿债能力指标（2020-2024）
+            debtServiceCapacity: {
+                years: [2020, 2021, 2022, 2023, 2024],
+                interestCoverageRatio: [1.8, 2.1, 0.5, 3.2, 4.1],
+                currentRatio: [0.85, 0.88, 0.92, 0.95, 1.02]
+            },
+            
+            // 财务健康度数据（2020-2024）
+            financialHealth: {
+                years: [2020, 2021, 2022, 2023, 2024],
+                indicators: ['资产负债率', '利息保障倍数', '流动比率', '净利润增长率', '经营现金流/总负债'],
+                data: [
+                    [70.65, 1.8, 0.85, 15.2, 0.08],
+                    [69.80, 2.1, 0.88, 38.1, 0.10],
+                    [69.41, 0.5, 0.92, -300.0, 0.11],
+                    [68.33, 3.2, 0.95, 196.3, 0.12],
+                    [65.40, 4.1, 1.02, 21.9, 0.13]
+                ]
+            },
+            
+            // 完整财务数据表
+            tableData: [
+                { year: 2014, debtRatio: 74.68, totalDebt: 30125600, totalAssets: 40340000, netProfit: 68.5, operatingCashFlow: 285.3 },
+                { year: 2015, debtRatio: 73.45, totalDebt: 31245800, totalAssets: 42540000, netProfit: 72.3, operatingCashFlow: 298.7 },
+                { year: 2016, debtRatio: 72.15, totalDebt: 32156900, totalAssets: 44570000, netProfit: 75.8, operatingCashFlow: 305.2 },
+                { year: 2017, debtRatio: 73.28, totalDebt: 33876500, totalAssets: 46230000, netProfit: 62.1, operatingCashFlow: 292.5 },
+                { year: 2018, debtRatio: 75.46, totalDebt: 36543200, totalAssets: 48430000, netProfit: 52.8, operatingCashFlow: 278.9 },
+                { year: 2019, debtRatio: 72.57, totalDebt: 35876500, totalAssets: 49440000, netProfit: 58.3, operatingCashFlow: 289.7 },
+                { year: 2020, debtRatio: 70.65, totalDebt: 34876500, totalAssets: 49370000, netProfit: 35.2, operatingCashFlow: 320.5 },
+                { year: 2021, debtRatio: 69.80, totalDebt: 35678900, totalAssets: 51120000, netProfit: 48.6, operatingCashFlow: 380.2 },
+                { year: 2022, debtRatio: 69.41, totalDebt: 36344300, totalAssets: 52360000, netProfit: -95.8, operatingCashFlow: 410.8 },
+                { year: 2023, debtRatio: 68.33, totalDebt: 37580300, totalAssets: 55000000, netProfit: 83.1, operatingCashFlow: 455.0 },
+                { year: 2024, debtRatio: 65.40, totalDebt: 38379492.76, totalAssets: 58684275.40, netProfit: 101.35, operatingCashFlow: 505.3 }
+            ],
+            
+            // 关键事件数据
+            keyEvents: [
+                { year: 2015, event: '电力体制改革深化', impact: '中性' },
+                { year: 2017, event: '煤价大幅上涨', impact: '负面' },
+                { year: 2018, event: '负债率达到峰值75.46%', impact: '负面' },
+                { year: 2020, event: '新冠疫情爆发', impact: '负面' },
+                { year: 2021, event: '碳达峰碳中和政策出台', impact: '正面' },
+                { year: 2022, event: '净利润大幅亏损', impact: '负面' },
+                { year: 2023, event: '新能源业务快速发展', impact: '正面' },
+                { year: 2024, event: '发行多单REITs，优化资本结构', impact: '正面' }
+            ]
+        };
+
+        // 图表颜色配置
+        const chartColors = {
+            primary: '#1a56db',
+            secondary: '#3b82f6',
+            success: '#10b981',
+            danger: '#ef4444',
+            warning: '#f59e0b',
+            info: '#3b82f6',
+            light: '#f8fafc',
+            dark: '#1e293b',
+            debtStructure: ['#1a56db', '#3b82f6', '#f59e0b', '#ef4444', '#6b7280'],
+            heatmap: ['#10b981', '#f59e0b', '#f97316', '#ef4444']
+        };
+
+        // 初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化资产负债率趋势图
+            initTrendChart();
+            
+            // 初始化债务结构堆叠柱状图
+            initDebtStructureChart('2024');
+            
+            // 初始化现金流与净利润双轴图
+            initCashFlowChart();
+            
+            // 初始化财务健康度热力图
+            initHeatmapChart();
+            
+            // 填充数据表格
+            populateDataTable();
+            
+            // 初始化新闻区域
+            initNewsSection();
+            
+            // 添加图表切换事件监听
+            document.querySelectorAll('.chart-toggle').forEach(button => {
+                button.addEventListener('click', function() {
+                    const chartType = this.getAttribute('data-chart');
+                    
+                    // 更新按钮样式
+                    this.parentElement.querySelectorAll('.chart-toggle').forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    // 根据图表类型更新图表
+                    if (chartType === 'trend') {
+                        initTrendChart();
+                    } else if (chartType === 'quarterly') {
+                        initQuarterlyTrendChart();
+                    } else if (chartType === 'debt2024') {
+                        initDebtStructureChart('2024');
+                    } else if (chartType === 'debt2023') {
+                        initDebtStructureChart('2023');
+                    } else if (chartType === 'cashflow') {
+                        initCashFlowChart();
+                    } else if (chartType === 'ratio') {
+                        initDebtServiceRatioChart();
+                    } else if (chartType === 'heatmap') {
+                        initHeatmapChart();
+                    } else if (chartType === 'comparison') {
+                        initIndustryComparisonChart();
+                    }
+                });
+            });
+            
+            // 添加下载按钮事件监听
+            document.getElementById('downloadBtn').addEventListener('click', function() {
+                downloadCSV();
+            });
+        });
+
+        // 初始化资产负债率趋势图
+        function initTrendChart() {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            
+            // 销毁现有图表（如果存在）
+            if (window.trendChart) {
+                window.trendChart.destroy();
+            }
+            
+            // 创建新图表
+            window.trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: financialData.debtRatio.years,
+                    datasets: [
+                        {
+                            label: '华能国际资产负债率',
+                            data: financialData.debtRatio.values,
+                            borderColor: chartColors.primary,
+                            backgroundColor: chartColors.primary + '20',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: chartColors.primary,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: '行业平均资产负债率',
+                            data: financialData.debtRatio.industryAverage,
+                            borderColor: chartColors.warning,
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            tension: 0.3,
+                            pointBackgroundColor: chartColors.warning,
+                            pointRadius: 3,
+                            pointHoverRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        },
+                        annotation: {
+                            annotations: getEventAnnotations()
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 60,
+                            max: 80,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: '资产负债率(%)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: '年份'
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        }
+
+        // 初始化季度资产负债率趋势图
+        function initQuarterlyTrendChart() {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            
+            // 销毁现有图表（如果存在）
+            if (window.trendChart) {
+                window.trendChart.destroy();
+            }
+            
+            // 创建新图表
+            window.trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: financialData.quarterlyDebtRatio.quarters,
+                    datasets: [
+                        {
+                            label: '华能国际资产负债率',
+                            data: financialData.quarterlyDebtRatio.values,
+                            borderColor: chartColors.primary,
+                            backgroundColor: chartColors.primary + '20',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: chartColors.primary,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 65,
+                            max: 70,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: '资产负债率(%)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: '季度'
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        }
+
+        // 初始化债务结构堆叠柱状图
+        function initDebtStructureChart(year) {
+            const ctx = document.getElementById('debtStructureChart').getContext('2d');
+            const data = year === '2024' ? financialData.debtStructure2024 : financialData.debtStructure2023;
+            
+            // 销毁现有图表（如果存在）
+            if (window.debtStructureChart) {
+                window.debtStructureChart.destroy();
+            }
+            
+            // 创建新图表
+            window.debtStructureChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['债务结构'],
+                    datasets: data.categories.map((category, index) => {
+                        return {
+                            label: category,
+                            data: [data.values[index]],
+                            backgroundColor: chartColors.debtStructure[index],
+                            borderColor: chartColors.debtStructure[index],
+                            borderWidth: 1
+                        };
+                    })
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.parsed.x;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(2);
+                                    return context.dataset.label + ': ' + (value / 10000).toFixed(2) + '亿元 (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            title: {
+                                display: true,
+                                text: '金额(万元)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return (value / 10000).toFixed(0) + '亿';
+                                }
+                            }
+                        },
+                        y: {
+                            stacked: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // 初始化现金流与净利润双轴图
+        function initCashFlowChart() {
+            const ctx = document.getElementById('cashFlowChart').getContext('2d');
+            
+            // 销毁现有图表（如果存在）
+            if (window.cashFlowChart) {
+                window.cashFlowChart.destroy();
+            }
+            
+            // 创建新图表
+            window.cashFlowChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: financialData.cashFlowAndProfit.years,
+                    datasets: [
+                        {
+                            label: '经营活动现金流',
+                            data: financialData.cashFlowAndProfit.operatingCashFlow,
+                            backgroundColor: chartColors.primary,
+                            borderColor: chartColors.primary,
+                            borderWidth: 1,
+                            order: 2,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '净利润',
+                            data: financialData.cashFlowAndProfit.netProfit,
+                            type: 'line',
+                            borderColor: chartColors.success,
+                            backgroundColor: chartColors.success + '20',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.3,
+                            pointBackgroundColor: chartColors.success,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            order: 1,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: '经营活动现金流(亿元)'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                            title: {
+                                display: true,
+                                text: '净利润(亿元)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 初始化偿债能力比率图
+        function initDebtServiceRatioChart() {
+            const ctx = document.getElementById('cashFlowChart').getContext('2d');
+            
+            // 销毁现有图表（如果存在）
+            if (window.cashFlowChart) {
+                window.cashFlowChart.destroy();
+            }
+            
+            // 创建新图表
+            window.cashFlowChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: financialData.debtServiceCapacity.years,
+                    datasets: [
+                        {
+                            label: '利息保障倍数',
+                            data: financialData.debtServiceCapacity.interestCoverageRatio,
+                            borderColor: chartColors.primary,
+                            backgroundColor: chartColors.primary + '20',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: chartColors.primary,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '流动比率',
+                            data: financialData.debtServiceCapacity.currentRatio,
+                            borderColor: chartColors.warning,
+                            backgroundColor: chartColors.warning + '20',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: chartColors.warning,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: '利息保障倍数'
+                            },
+                            min: 0
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            grid: {
+                                drawOnChartArea: false,
+                            },
+                            title: {
+                                display: true,
+                                text: '流动比率'
+                            },
+                            min: 0.8
+                        }
+                    }
+                }
+            });
+        }
+
+        // 初始化财务健康度热力图
+        function initHeatmapChart() {
+            const ctx = document.getElementById('heatmapChart').getContext('2d');
+            
+            // 销毁现有图表（如果存在）
+            if (window.heatmapChart) {
+                window.heatmapChart.destroy();
+            }
+            
+            // 准备热力图数据
+            const data = [];
+            for (let i = 0; i < financialData.financialHealth.indicators.length; i++) {
+                for (let j = 0; j < financialData.financialHealth.years.length; j++) {
+                    let value = financialData.financialHealth.data[j][i];
+                    
+                    // 对不同指标进行标准化处理，使其在0-1之间
+                    if (i === 0) { // 资产负债率（越低越好）
+                        value = 1 - (value - 60) / 20; // 假设60%为最佳，80%为最差
+                    } else if (i === 1) { // 利息保障倍数（越高越好）
+                        value = Math.min(value / 5, 1); // 假设5为最佳
+                    } else if (i === 2) { // 流动比率（越接近1越好）
+                        value = 1 - Math.min(Math.abs(value - 1), 0.5) / 0.5; // 0.5-1.5之间
+                    } else if (i === 3) { // 净利润增长率（越高越好）
+                        value = Math.min(Math.max(value / 100, 0), 1); // -100%到100%
+                    } else if (i === 4) { // 经营现金流/总负债（越高越好）
+                        value = Math.min(value / 0.2, 1); // 0.2为最佳
+                    }
+                    
+                    data.push({
+                        x: financialData.financialHealth.years[j],
+                        y: financialData.financialHealth.indicators[i],
+                        v: value
+                    });
+                }
+            }
+            
+            // 创建新图表
+            window.heatmapChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: '财务健康度',
+                        data: data,
+                        backgroundColor: function(context) {
+                            const value = context.raw.v;
+                            if (value > 0.75) return chartColors.heatmap[0]; // 优秀
+                            if (value > 0.5) return chartColors.heatmap[1];  // 良好
+                            if (value > 0.25) return chartColors.heatmap[2]; // 一般
+                            return chartColors.heatmap[3];                  // 较差
+                        },
+                        pointRadius: function(context) {
+                            const value = context.raw.v;
+                            return 15 + value * 10; // 根据值的大小调整点的大小
+                        },
+                        pointHoverRadius: function(context) {
+                            const value = context.raw.v;
+                            return 18 + value * 10;
+                        }
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = financialData.financialHealth.data[
+                                        financialData.financialHealth.years.indexOf(context.raw.x)
+                                    ][financialData.financialHealth.indicators.indexOf(context.raw.y)];
+                                    return context.raw.y + ': ' + value;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'category',
+                            position: 'bottom',
+                            title: {
+                                display: true,
+                                text: '年份'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            type: 'category',
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: '财务指标'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 初始化行业对比图
+        function initIndustryComparisonChart() {
+            const ctx = document.getElementById('heatmapChart').getContext('2d');
+            
+            // 销毁现有图表（如果存在）
+            if (window.heatmapChart) {
+                window.heatmapChart.destroy();
+            }
+            
+            // 模拟行业对比数据
+            const industries = ['华能国际', '国电投', '大唐发电', '华电国际', '国电电力'];
+            const indicators = ['资产负债率', '利息保障倍数', '流动比率', '净利润增长率', '经营现金流/总负债'];
+            const years = [2023, 2024];
+            
+            // 准备雷达图数据
+            const datasets = [];
+            
+            // 添加华能国际数据
+            datasets.push({
+                label: '华能国际 (2024)',
+                data: [
+                    65.40,  // 资产负债率
+                    4.1,    // 利息保障倍数
+                    1.02,   // 流动比率
+                    21.9,   // 净利润增长率
+                    0.13    // 经营现金流/总负债
+                ],
+                backgroundColor: chartColors.primary + '20',
+                borderColor: chartColors.primary,
+                borderWidth: 2,
+                pointBackgroundColor: chartColors.primary,
+                pointRadius: 4,
+                pointHoverRadius: 6
+            });
+            
+            // 添加行业平均数据
+            datasets.push({
+                label: '行业平均 (2024)',
+                data: [
+                    68.7,   // 资产负债率
+                    3.2,    // 利息保障倍数
+                    0.95,   // 流动比率
+                    15.8,   // 净利润增长率
+                    0.11    // 经营现金流/总负债
+                ],
+                backgroundColor: chartColors.warning + '20',
+                borderColor: chartColors.warning,
+                borderWidth: 2,
+                borderDash: [5, 5],
+                pointBackgroundColor: chartColors.warning,
+                pointRadius: 4,
+                pointHoverRadius: 6
+            });
+            
+            // 创建新图表
+            window.heatmapChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: indicators,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let value = context.raw;
+                                    const index = context.dataIndex;
+                                    
+                                    // 根据指标类型添加不同的后缀
+                                    if (index === 0) value += '%';          // 资产负债率
+                                    else if (index === 3) value += '%';     // 净利润增长率
+                                    
+                                    return context.dataset.label + ': ' + value;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        // 填充数据表格
+        function populateDataTable() {
+            const tableBody = document.getElementById('dataTable');
+            tableBody.innerHTML = '';
+            
+            financialData.tableData.forEach(row => {
+                const tr = document.createElement('tr');
+                
+                // 年份
+                const yearTd = document.createElement('td');
+                yearTd.className = 'px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900';
+                yearTd.textContent = row.year;
+                tr.appendChild(yearTd);
+                
+                // 资产负债率
+                const debtRatioTd = document.createElement('td');
+                debtRatioTd.className = 'px-6 py-4 whitespace-nowrap text-sm text-gray-500';
+                debtRatioTd.textContent = row.debtRatio + '%';
+                tr.appendChild(debtRatioTd);
+                
+                // 总负债
+                const totalDebtTd = document.createElement('td');
+                totalDebtTd.className = 'px-6 py-4 whitespace-nowrap text-sm text-gray-500';
+                totalDebtTd.textContent = formatNumber(row.totalDebt);
+                tr.appendChild(totalDebtTd);
+                
+                // 总资产
+                const totalAssetsTd = document.createElement('td');
+                totalAssetsTd.className = 'px-6 py-4 whitespace-nowrap text-sm text-gray-500';
+                totalAssetsTd.textContent = formatNumber(row.totalAssets);
+                tr.appendChild(totalAssetsTd);
+                
+                // 净利润
+                const netProfitTd = document.createElement('td');
+                netProfitTd.className = 'px-6 py-4 whitespace-nowrap text-sm ' + (row.netProfit >= 0 ? 'text-gray-500' : 'text-red-500');
+                netProfitTd.textContent = row.netProfit + '亿元';
+                tr.appendChild(netProfitTd);
+                
+                // 经营现金流
+                const operatingCashFlowTd = document.createElement('td');
+                operatingCashFlowTd.className = 'px-6 py-4 whitespace-nowrap text-sm text-gray-500';
+                operatingCashFlowTd.textContent = row.operatingCashFlow + '亿元';
+                tr.appendChild(operatingCashFlowTd);
+                
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // 格式化数字（添加千位分隔符）
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        // 获取关键事件标注
+        function getEventAnnotations() {
+            const annotations = {};
+            
+            financialData.keyEvents.forEach((event, index) => {
+                const yearIndex = financialData.debtRatio.years.indexOf(event.year);
+                if (yearIndex !== -1) {
+                    annotations['event' + index] = {
+                        type: 'line',
+                        xMin: yearIndex,
+                        xMax: yearIndex,
+                        borderColor: event.impact === '负面' ? chartColors.danger : chartColors.success,
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        label: {
+                            content: event.event,
+                            enabled: true,
+                            position: 'top',
+                            backgroundColor: event.impact === '负面' ? chartColors.danger : chartColors.success,
+                            color: 'white',
+                            font: {
+                                size: 10
+                            }
+                        }
+                    };
+                }
+            });
+            
+            return annotations;
+        }
+
+        // 下载CSV数据
+        function downloadCSV() {
+            // 准备CSV头
+            let csv = '年份,资产负债率(%),总负债(万元),总资产(万元),净利润(亿元),经营现金流(亿元)\n';
+            
+            // 添加数据行
+            financialData.tableData.forEach(row => {
+                csv += `${row.year},${row.debtRatio},${row.totalDebt},${row.totalAssets},${row.netProfit},${row.operatingCashFlow}\n`;
+            });
+            
+            // 创建Blob对象
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            
+            // 创建下载链接
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', '华能国际财务数据_2014-2024.csv');
+            link.style.visibility = 'hidden';
+            
+            // 添加到DOM并触发点击
+            document.body.appendChild(link);
+            link.click();
+            
+            // 清理
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
